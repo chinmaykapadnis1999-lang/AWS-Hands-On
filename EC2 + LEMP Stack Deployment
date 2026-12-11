@@ -1,0 +1,165 @@
+# 🍔 Online Food Ordering System using AWS EC2
+
+## 📌 Project Overview
+
+I created an Online Food Ordering System and deployed it on an AWS EC2 instance using the LEMP Stack.
+
+This project allows customers to enter their details, select food items, choose the quantity, and place an order. The order details are stored in a MySQL database.
+
+## 🛠️ Technologies Used
+
+- **AWS EC2** – Hosting the application
+- **Ubuntu Linux** – Operating system
+- **Nginx** – Web server
+- **PHP** – Backend development
+- **MySQL** – Database management
+- **HTML & CSS** – Frontend design
+
+## 🏗️ Architecture
+
+```text
+        Customer
+           |
+           v
+      Web Browser
+           |
+           v
+        AWS EC2
+           |
+           v
+         Nginx
+           |
+           v
+          PHP
+           |
+           v
+       MySQL Database
+           |
+           v
+      Store Orders
+```
+
+## ✨ Features
+
+- Customer name and email input
+- Phone number and delivery address
+- Food item selection
+- Quantity selection
+- Payment method selection
+- Automatic total price calculation
+- Order confirmation message
+- Store customer orders in MySQL database
+
+## 📂 Project Structure
+
+```text
+Online-Food-Ordering-System/
+│
+├── index.php
+├── order.php
+├── db.php
+└── README.md
+```
+
+## ⚙️ Installation and Deployment
+
+### Step 1: Launch AWS EC2
+
+1. Open the AWS Management Console.
+2. Go to EC2 and launch an Ubuntu instance.
+3. Configure the security group:
+   - SSH – Port 22
+   - HTTP – Port 80
+   - HTTPS – Port 443
+
+### Step 2: Connect to EC2
+
+```bash
+ssh -i mykey.pem ubuntu@YOUR-PUBLIC-IP
+```
+
+### Step 3: Update the system
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+### Step 4: Install LEMP Stack
+
+```bash
+sudo apt install nginx mysql-server php-fpm php-mysql -y
+```
+
+Start the services:
+
+```bash
+sudo systemctl enable --now nginx
+sudo systemctl enable --now mysql
+sudo systemctl enable --now php8.3-fpm
+```
+
+Replace `php8.3-fpm` with your installed PHP-FPM version if different.
+
+### Step 5: Create MySQL Database
+
+```sql
+CREATE DATABASE food_order_db;
+```
+
+Create the orders table using the SQL provided in the project setup.
+
+### Step 6: Upload Project Files
+
+Copy the project files into:
+
+```bash
+/var/www/html/food-order/
+```
+
+Configure the database credentials in `db.php`.
+
+### Step 7: Set Permissions
+
+```bash
+sudo chown -R ubuntu:www-data /var/www/html/food-order
+sudo find /var/www/html/food-order -type d -exec chmod 750 {} \;
+sudo find /var/www/html/food-order -type f -exec chmod 640 {} \;
+```
+
+### Step 8: Access the Website
+
+Open the following URL in your browser:
+
+```text
+http://YOUR-PUBLIC-IP/food-order/
+```
+
+## 📚 What I Learned
+
+Through this project, I learned:
+
+- How to launch and connect to an AWS EC2 instance.
+- How to install and configure the LEMP Stack.
+- How to use Nginx as a web server.
+- How to connect PHP with a MySQL database.
+- How to create a dynamic web form.
+- How to store customer order details in MySQL.
+- How to deploy a web application on AWS EC2.
+
+## 🚀 Future Improvements
+
+- Add an admin dashboard.
+- Display all customer orders.
+- Add food images and categories.
+- Add online payment gateway integration.
+- Improve the website design.
+
+## 👨‍💻 Author
+
+**Chinmay Kapadnis**
+
+AWS | Linux | Cloud Computing | DevOps
+
+---
+
+⭐ If you like this project, feel free to explore the repository!
